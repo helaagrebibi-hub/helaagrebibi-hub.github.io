@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hela Agrebi | Data, BI et IA</title>
+<meta name="description" content="Portfolio de Hela Agrebi, élève ingénieure en Génie Informatique à CY Tech. Data, Business Intelligence et IA générative. Alternance à partir de septembre 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6f6;--card:#ffffff;--card2:#f3f9f9;--line:#d5e6e7;--text:#12303a;--muted:#5f7a82;--soft:#2f4d56;--accent:#0f8b8d;--accent2:#2a6fdb;--accent-bg:rgba(15,139,141,.08);--accent-line:rgba(15,139,141,.25);--shadow:0 16px 40px rgba(18,60,70,.08)}
+[data-theme="dark"]{--bg:#0d1b22;--card:#13252e;--card2:#18303a;--line:#24404b;--text:#eaf6f7;--muted:#8fb0b8;--soft:#c3dce1;--accent:#3cc7c0;--accent2:#5b9cf0;--accent-bg:rgba(60,199,192,.10);--accent-line:rgba(60,199,192,.28);--shadow:0 16px 40px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Poppins",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:72px 16px 120px;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:var(--shadow)}
+.top-actions{position:fixed;top:16px;right:16px;display:flex;gap:10px;z-index:20}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.icon-btn:hover{transform:translateY(-2px)}
+.icon-btn svg{width:20px;height:20px}
+.profile{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.avatar{width:150px;height:150px;border-radius:28px;background:linear-gradient(135deg,var(--accent-bg),var(--card2));border:3px solid var(--accent);display:grid;place-items:center;font-size:52px;font-weight:600;color:var(--accent);overflow:hidden;flex-shrink:0}
+.avatar{position:relative}.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.name{font-size:32px;font-weight:500;letter-spacing:-.5px}
+.badge{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:10px;background:var(--card2);font-size:14px;color:var(--soft)}
+.sep{height:1px;background:var(--line);margin:28px 0}
+.status{display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:14px;background:var(--accent-bg);border:1px solid var(--accent-line);font-size:15px}
+.dot{width:9px;height:9px;border-radius:50%;background:#1fb978;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.contacts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:26px}
+.contact{display:flex;align-items:center;gap:16px;min-width:0}
+.c-icon{width:52px;height:52px;border-radius:14px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex-shrink:0}
+.c-icon svg{width:20px;height:20px}
+.c-label{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.c-value{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-value a:hover{color:var(--accent)}
+.cv-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:14px;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);color:var(--accent);font-weight:500;font-size:16px;cursor:pointer;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-radius:20px 20px 0 0;z-index:10}
+nav ul{list-style:none;display:flex;justify-content:center;gap:6px;padding:14px 8px;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--soft);font:inherit;font-size:16px;padding:6px 16px;cursor:pointer;transition:color .2s}
+nav button:hover,nav button.active{color:var(--accent)}
+.page{display:none;animation:fade .4s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:28px;font-weight:600;position:relative;padding-bottom:12px;margin-bottom:24px}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:40px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+h3{font-size:20px;font-weight:500;margin:34px 0 18px}
+p{color:var(--soft);font-weight:300}
+p+p{margin-top:14px}
+strong{color:var(--text);font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{display:flex;gap:16px;padding:22px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.tile .c-icon{width:46px;height:46px}
+.tile h4{font-size:16px;font-weight:500;margin-bottom:6px}
+.tile p{font-size:14px}
+.timeline{position:relative;margin-left:22px;border-left:1px solid var(--line);padding-left:30px}
+.tl-head{display:flex;align-items:center;gap:14px;margin:30px 0 16px -52px}
+.tl-head .c-icon{width:44px;height:44px}
+.tl-head h3{margin:0}
+.item{position:relative;padding-bottom:24px}
+.item::before{content:"";position:absolute;left:-35px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--line)}
+.item h4{font-size:16px;font-weight:500}
+.date{color:var(--accent);font-size:14px;margin:2px 0 8px}
+.item ul{padding-left:18px;color:var(--soft);font-weight:300;font-size:15px}
+.item li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-size:12.5px;padding:4px 12px;border-radius:8px;background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-line)}
+.skills{display:grid;gap:18px}
+.skill-row h4{font-size:15px;font-weight:500;margin-bottom:8px}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.project{display:flex;flex-direction:column;padding:24px;border-radius:18px;background:var(--card2);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.project:hover{transform:translateY(-4px);border-color:var(--accent)}
+.p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted);font-size:13px}
+.project h4{font-size:18px;font-weight:500;margin-bottom:8px}
+.project p{font-size:14px;flex:1}
+.p-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--accent);font-size:14px;font-weight:500}
+.p-link svg{width:16px;height:16px}
+.p-link.off{color:var(--muted);font-weight:400}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{border:1px solid var(--line);background:var(--card2);color:var(--soft);font:inherit;font-size:14px;padding:6px 16px;border-radius:10px;cursor:pointer}
+.filters button.active{color:var(--accent);border-color:var(--accent)}
+.contact-cta{text-align:center;padding:20px 0}
+.contact-cta p{max-width:520px;margin:0 auto 24px}
+.contact-cta .btn{display:inline-flex;padding:14px 28px}
+.socials{display:flex;gap:14px;justify-content:center;margin-top:28px}
+footer{text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:700px){.card{padding:24px}.contacts,.grid2,.projects,.cv-btns{grid-template-columns:1fr}.profile{flex-direction:column;text-align:center}.name{font-size:26px}nav button{font-size:14px;padding:6px 10px}}
+@media print{nav,.top-actions{display:none}.page{display:block!important}body{padding:0}}
+</style>
+</head>
+<body>
+
+<div class="top-actions">
+<button class="icon-btn" id="theme" aria-label="Changer de thème" title="Thème clair / sombre">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+</div>
+
+<main class="wrap">
+
+<section class="card">
+<div class="profile">
+<div class="avatar"><span>HA</span><img src="photo.jpg" alt="Photo de Hela Agrebi" onerror="this.remove()"></div>
+<div>
+<h1 class="name">Hela Agrebi</h1>
+<span class="badge">Élève ingénieure · Data, BI et IA</span>
+</div>
+</div>
+<div class="sep"></div>
+<div class="status"><span class="dot"></span>Recherche une alternance de 2 ans à partir de septembre 2027 (rythme 2 semaines / 2 semaines)</div>
+<div class="contacts">
+<div class="contact"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><div class="c-label">E-mail</div><div class="c-value"><a href="mailto:hela.agrebibi@gmail.com">hela.agrebibi@gmail.com</a></div></div></div>
+<div class="contact"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><div class="c-label">Localisation</div><div class="c-value">Sartrouville, Île-de-France</div></div></div>
+<div class="contact"><div class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></div><div><div class="c-label">GitHub</div><div class="c-value"><a href="https://github.com/helaagrebibi-hub" target="_blank" rel="noopener">helaagrebibi-hub</a></div></div></div>
+<div class="contact"><div class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></div><div><div class="c-label">LinkedIn</div><div class="c-value"><a href="https://www.linkedin.com/in/hela-agrebi-934a85334" target="_blank" rel="noopener">hela-agrebi</a></div></div></div>
+</div>
+<div class="sep"></div>
+<div class="cv-btns">
+<a class="btn" href="cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Voir mon CV</a>
+<a class="btn" href="cv.pdf" download="CV_Hela_AGREBI.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Télécharger</a>
+</div>
+</section>
+
+<section class="card page active" id="apropos">
+<h2>À propos</h2>
+<p>Bonjour, je suis <strong>Hela</strong>, élève ingénieure en <strong>Génie Informatique à CY Tech</strong> (Cergy), diplômée d'une licence en Informatique de Gestion spécialité <strong>Business Intelligence</strong>. Ce qui me motive, c'est de partir d'un besoin métier réel et d'en faire un outil que les gens utilisent vraiment : des données propres, des indicateurs utiles et, quand c'est pertinent, de l'IA générative pour aller plus loin.</p>
+<p>Pendant mon stage de fin de licence chez <strong>WAOO Digital</strong>, j'ai construit en équipe une plateforme de BI de bout en bout : recueil des besoins, pipelines ETL avec n8n, moteur de KPIs, couche LLM et dashboards. Je recherche une <strong>alternance de 2 ans à partir de septembre 2027</strong> en data, BI ou IA, et je reste ouverte au conseil et à la gestion de projet SI avant de choisir ma spécialité en 3e année.</p>
+
+<h3>Ce que je fais</h3>
+<div class="grid2">
+<div class="tile"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><div><h4>Pipelines de données et ETL</h4><p>Workflows n8n, APIs REST, nettoyage, normalisation et chargement sans doublons dans PostgreSQL.</p></div></div>
+<div class="tile"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><div><h4>IA générative appliquée</h4><p>Intégration de LLM (API Gemini), prompt engineering et sorties JSON structurées dans des workflows réels.</p></div></div>
+<div class="tile"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><h4>Analytics et BI</h4><p>Conception de KPIs décisionnels et de dashboards (React, Streamlit, Plotly) pour le pilotage.</p></div></div>
+<div class="tile"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div><div><h4>Cadrage et gestion de projet</h4><p>Recueil des besoins, cahier des charges, modélisation UML et sprints Scrum avec le client.</p></div></div>
+</div>
+
+<h3>Au-delà du code</h3>
+<div class="grid2">
+<div class="tile"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></div><div><h4>Engagement associatif</h4><p>Vice-présidente puis présidente de l'association Youth Clubs : animer une équipe et porter des projets.</p></div></div>
+<div class="tile"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><div><h4>Langues</h4><p>Français courant, anglais B2, et une vraie aisance pour expliquer la technique à des profils métier.</p></div></div>
+</div>
+</section>
+
+<section class="card page" id="parcours">
+<h2>Parcours</h2>
+<div class="timeline">
+<div class="tl-head"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><h3>Expérience</h3></div>
+<div class="item">
+<h4>Développeuse Data et Backend · WAOO Digital</h4>
+<div class="date">Février 2026 – Juin 2026 · Stage de fin de licence</div>
+<ul>
+<li>Plateforme web de Business Intelligence SEO, en équipe de 3 (Scrum, 4 sprints).</li>
+<li>Cadrage métier avec l'expert SEO et rédaction du cahier des charges pour remplacer une analyse manuelle sur tableur.</li>
+<li>2 workflows ETL n8n automatisés vers PostgreSQL (Neon), avec nettoyage et chargement sans doublons.</li>
+<li>Moteur de 7 KPIs décisionnels (CTR Gap, Opportunity Score, Quick Win…) recalculés à chaque collecte.</li>
+<li>Couche LLM (API Gemini) de qualification des mots-clés et dashboards React pour le client.</li>
+</ul>
+<div class="tags"><span class="tag">n8n</span><span class="tag">PostgreSQL</span><span class="tag">TypeScript</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Gemini API</span></div>
+</div>
+<div class="item">
+<h4>Stagiaire Développement Web · SUNEVIT</h4>
+<div class="date">Juillet 2025</div>
+<ul><li>Intégration de pages WordPress et application des bonnes pratiques SEO.</li></ul>
+</div>
+
+<div class="tl-head"><div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div><h3>Formation</h3></div>
+<div class="item"><h4>Cycle ingénieur, Génie Informatique · CY Tech, Cergy</h4><div class="date">2026 – 2029</div></div>
+<div class="item"><h4>Licence en Informatique de Gestion, spécialité Business Intelligence · ISGIS, Sfax</h4><div class="date">2023 – 2026</div></div>
+<div class="item"><h4>Baccalauréat Économie et Gestion · Lycée Monji Slim, Sfax</h4><div class="date">2023</div></div>
+</div>
+
+<h3>Compétences</h3>
+<div class="skills">
+<div class="skill-row"><h4>Langages</h4><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">C#</span><span class="tag">PHP</span><span class="tag">HTML / CSS</span><span class="tag">Shell</span></div></div>
+<div class="skill-row"><h4>Data et analytics</h4><div class="tags"><span class="tag">ETL</span><span class="tag">Pipelines de données</span><span class="tag">Qualité des données</span><span class="tag">KPIs</span><span class="tag">Pandas</span><span class="tag">Plotly</span><span class="tag">Streamlit</span></div></div>
+<div class="skill-row"><h4>IA générative</h4><div class="tags"><span class="tag">LLM</span><span class="tag">API Gemini</span><span class="tag">Prompt engineering</span><span class="tag">n8n</span><span class="tag">Hugging Face</span></div></div>
+<div class="skill-row"><h4>Bases et outils</h4><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">MongoDB</span><span class="tag">Docker</span><span class="tag">Git / GitHub</span><span class="tag">APIs REST</span><span class="tag">React</span><span class="tag">Node.js</span></div></div>
+<div class="skill-row"><h4>Méthodes</h4><div class="tags"><span class="tag">Scrum</span><span class="tag">Recueil des besoins</span><span class="tag">Cahier des charges</span><span class="tag">UML</span></div></div>
+</div>
+</section>
+
+<section class="card page" id="projets">
+<h2>Projets</h2>
+<div class="filters">
+<button class="active" data-f="all">Tous</button>
+<button data-f="data">Data et BI</button>
+<button data-f="ia">IA et automatisation</button>
+<button data-f="app">Applications</button>
+</div>
+<div class="projects">
+<article class="project" data-cat="data ia">
+<div class="p-top"><span>PFE · WAOO Digital</span><span>2026</span></div>
+<h4>Plateforme BI SEO</h4>
+<p>Plateforme de BI en équipe de 3 : 2 workflows ETL n8n vers PostgreSQL, moteur de 7 KPIs pour prioriser les opportunités SEO, qualification des mots-clés par LLM et dashboards React.</p>
+<div class="tags"><span class="tag">n8n</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Gemini</span></div>
+<a class="p-link" href="https://github.com/helaagrebibi-hub/plateforme-bi-seo" target="_blank" rel="noopener">Voir le projet<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</article>
+<article class="project" data-cat="ia">
+<div class="p-top"><span>Projet personnel</span><span>2026</span></div>
+<h4>Agent de veille emploi n8n + LLM</h4>
+<p>Workflow hebdomadaire sous Docker : collecte d'offres (Gmail, API La Bonne Alternance), filtrage par règles métier, dédoublonnage, notation de chaque offre par un LLM et e-mail récapitulatif.</p>
+<div class="tags"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">JavaScript</span><span class="tag">Gemini</span></div>
+<a class="p-link" href="https://github.com/helaagrebibi-hub/veille-alternance-n8n" target="_blank" rel="noopener">Voir le code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</article>
+<article class="project" data-cat="data">
+<div class="p-top"><span>Projet universitaire</span><span>2025 – 2026</span></div>
+<h4>Analyse intelligente des ventes</h4>
+<p>Mini solution décisionnelle pour un supermarché : ETL en Python de 4 sources de données vers MongoDB, avec un dashboard Streamlit et Plotly : KPIs, tendances, détection d'anomalies et alertes automatiques.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">MongoDB</span><span class="tag">Streamlit</span></div>
+<a class="p-link" href="analyse-ventes.pdf" target="_blank" rel="noopener">Voir la présentation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</article>
+<article class="project" data-cat="app">
+<div class="p-top"><span>Projet universitaire</span><span>2024 – 2025</span></div>
+<h4>Application desktop de gestion</h4>
+<p>Application de gestion en C# / .NET avec une base SQL Server : authentification et gestion des données utilisateurs.</p>
+<div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">SQL Server</span></div>
+</article>
+</div>
+</section>
+
+<section class="card page" id="certifications">
+<h2>Certifications et engagement</h2>
+<div class="timeline">
+<div class="item"><h4>Formation Entrepreneuriat · Organisation internationale du Travail (OIT)</h4><div class="date">2024 – 2025</div></div>
+<div class="item"><h4>Training Youth Trainers (TYT) · Formation de formateurs en soft skills</h4><div class="date">2022</div></div>
+<div class="item"><h4>Vice-présidente puis présidente · Association Youth Clubs</h4><div class="date">2021 – 2023</div></div>
+<div class="item"><h4>Membre active · Interact Club Sfax Doyen</h4><div class="date">2019 – 2022</div></div>
+</div>
+</section>
+
+<section class="card page" id="contact">
+<h2>Contact</h2>
+<div class="contact-cta">
+<p>Vous recrutez en alternance en data, BI ou IA pour septembre 2027 ? Je serais ravie d'échanger avec vous.</p>
+<a class="btn" href="mailto:hela.agrebibi@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>M'écrire</a>
+<div class="socials">
+<a class="icon-btn" href="https://github.com/helaagrebibi-hub" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+<a class="icon-btn" href="https://www.linkedin.com/in/hela-agrebi-934a85334" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+</div>
+</div>
+</section>
+
+<footer>© 2026 Hela Agrebi</footer>
+</main>
+
+<nav>
+<ul>
+<li><button class="active" data-p="apropos">À propos</button></li>
+<li><button data-p="parcours">Parcours</button></li>
+<li><button data-p="projets">Projets</button></li>
+<li><button data-p="certifications">Certifications</button></li>
+<li><button data-p="contact">Contact</button></li>
+</ul>
+</nav>
+
+<script>
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});
+document.querySelectorAll('.page').forEach(function(x){x.classList.remove('active')});
+b.classList.add('active');
+var p=document.getElementById(b.dataset.p);p.classList.add('active');
+window.scrollTo({top:p.offsetTop-90,behavior:'smooth'});
+})});
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('active')});
+b.classList.add('active');
+document.querySelectorAll('.project').forEach(function(c){
+c.style.display=(b.dataset.f==='all'||c.dataset.cat.split(' ').indexOf(b.dataset.f)>-1)?'':'none';
+});
+})});
+var root=document.documentElement,saved=localStorage.getItem('theme');
+if(saved)root.dataset.theme=saved;
+document.getElementById('theme').addEventListener('click',function(){
+root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
+localStorage.setItem('theme',root.dataset.theme);
+});
+</script>
+</body>
+</html>
